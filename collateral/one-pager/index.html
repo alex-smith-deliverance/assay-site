@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Assay one-pager</title>
+<meta name="description" content="Assay on one page: find the content behind your AI's wrong answers.">
+<link rel="canonical" href="https://alex-smith-deliverance.github.io/assay-site/collateral/one-pager/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Assay one-pager">
+<meta property="og:description" content="Assay on one page: find the content behind your AI's wrong answers.">
+<meta property="og:url" content="https://alex-smith-deliverance.github.io/assay-site/collateral/one-pager/">
+<meta name="theme-color" content="#E6EEFB">
+<link rel="icon" href="/assay-site/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assay-site/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assay-site/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assay-site/assets/tokens.css">
+<link rel="stylesheet" href="/assay-site/assets/site.css">
+</head>
+<body>
+
+
+<main id="main">
+<style>
+@page { size: A4; margin: 0; }
+html, body { background: var(--white); }
+.sheet { width: 210mm; height: 297mm; overflow: hidden; margin: 0 auto; background: var(--canvas); display: flex; flex-direction: column; }
+.sheet > * { flex-shrink: 0; }
+.op-head { padding: 10mm 14mm 0; border-bottom: 1px solid var(--ink); overflow: hidden; }
+.op-head h1 { font-size: 26pt; max-width: 22ch; margin-top: 6mm; }
+.op-head .lede { font-size: 9.5pt; margin-top: 3mm; max-width: 52em; }
+.op-head .hero__art { min-width: 0; width: 100%; left: 50%; margin-top: 1mm; }
+.op-body { padding: 5mm 14mm 3mm; display: grid; gap: 4mm; }
+.op-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.op-tiles .plaque__inner { padding: 3.5mm 4mm 3mm; text-align: center; display: grid; justify-items: center; gap: 2mm; }
+.op-tiles svg { height: 12mm; width: auto; }
+.op-tiles h4 { font-size: 11pt; }
+.op-tiles p { font-size: 8pt; color: var(--muted); }
+.op-routes { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.op-routes .plaque__inner { padding: 4.5mm 6mm 4mm; }
+.op-routes h3 { font-size: 14pt; margin: 0.5mm 0 1.5mm; }
+.op-routes ul { margin: 0; padding-left: 4mm; font-size: 8.5pt; color: var(--muted); display: grid; gap: 1mm; }
+.op-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; }
+.op-steps div { border-top: 1px solid var(--ink); padding-top: 2.5mm; font-size: 8pt; color: var(--muted); }
+.op-steps strong { display: block; font-family: var(--font-display); font-weight: 500; font-size: 10pt; color: var(--ink); margin: 1mm 0; letter-spacing: -0.01em; }
+.op-limits { font-size: 8.5pt; color: var(--muted); border: 1px solid var(--ink); border-radius: 8px; padding: 4mm 5mm; background: var(--white); }
+.op-limits strong { color: var(--ink); font-family: var(--font-display); font-weight: 600; }
+.op-foot { margin-top: auto; padding: 4mm 14mm 5mm; background: var(--wash); border-top: 1px solid var(--ink); display: flex; justify-content: space-between; align-items: end; gap: 8mm; font-size: 7.5pt; color: var(--muted); }
+.op-foot .footer__line { font-size: 12pt; margin: 2mm 0 0; max-width: none; }
+.op-foot .contact-placeholder { margin-top: 1mm; }
+</style>
+<article class="sheet">
+  <header class="op-head grid-wash">
+    <a class="wordmark" href="/assay-site/" aria-label="Assay, from Deliverance, home"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <line x1="1.5" y1="20.5" x2="24.5" y2="20.5" stroke="#0F1B33" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="3" y="9" width="7" height="11.5" rx="1" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.6"/>
+    <rect x="12.5" y="3" width="7" height="17.5" rx="1" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.6"/>
+    <line x1="23" y1="5" x2="23" y2="20.5" stroke="#0F1B33" stroke-width="1.2"/></svg><span class="wordmark__name">Assay</span><span class="wordmark__from">from Deliverance</span></a>
+    <h1>Find the content behind your AI's wrong answers.</h1>
+    <p class="lede">Assay traces each wrong answer from a retrieval-backed agent to the documents it retrieved, tests every fix against a control, and reports the change in answer accuracy as an interval. It runs in your own estate.</p>
+    <svg class="hero__art" viewBox="0 0 1440 412" role="img" aria-label="Line drawing of an assay bench: binders of documents, a balance weighing documents, a measuring cylinder, a rack of test tubes, a crucible over a burner and a sample cabinet." xmlns="http://www.w3.org/2000/svg">
+    <rect x="-10" y="322" width="1460" height="90" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="330" y1="322" x2="330" y2="412" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="660" y1="322" x2="660" y2="412" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="990" y1="322" x2="990" y2="412" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="1320" y1="322" x2="1320" y2="412" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="133" y="338" width="64" height="10" rx="5" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="463" y="338" width="64" height="10" rx="5" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="793" y="338" width="64" height="10" rx="5" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="1123" y="338" width="64" height="10" rx="5" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="-10" y="300" width="1460" height="22" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M84 300 H236 L258 315 H106 Z" fill="#0F1B33"/><path d="M405 300 H505 L527 315 H427 Z" fill="#0F1B33"/><path d="M636 300 H724 L746 315 H658 Z" fill="#0F1B33"/><path d="M790 300 H1016 L1038 315 H812 Z" fill="#0F1B33"/><path d="M1100 300 H1200 L1222 315 H1122 Z" fill="#0F1B33"/><path d="M1292 300 H1430 L1452 315 H1314 Z" fill="#0F1B33"/>
+    
+    <rect x="80" y="168" width="46" height="132" rx="4" fill="#9DB6EE" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="90" y="186" width="26" height="36" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="103" cy="272" r="6" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="130" y="186" width="46" height="114" rx="4" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="140" y="204" width="26" height="30" rx="2" fill="#E6EEFB" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="153" cy="276" r="6" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="rotate(13 182 300)">
+      <rect x="182" y="176" width="46" height="124" rx="4" fill="#FFE4DC" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="192" y="194" width="26" height="34" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="205" cy="274" r="6" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <rect x="405" y="284" width="100" height="16" rx="4" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="449" y="152" width="12" height="132" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="360" y1="150" x2="334" y2="232" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="360" y1="150" x2="386" y2="232" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="550" y1="150" x2="524" y2="232" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="550" y1="150" x2="576" y2="232" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="345" y="141" width="220" height="10" rx="5" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="455" cy="144" r="10" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="rotate(-8 350 228)"><rect x="336" y="190" width="28" height="38" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="343" y1="199" x2="355.6" y2="199" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="343" y1="206" x2="357" y2="206" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="343" y1="213" x2="357" y2="213" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="343" y1="220" x2="357" y2="220" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <g transform="rotate(6 362 230)"><rect x="348" y="194" width="28" height="36" rx="2" fill="#FFE4DC" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="355" y1="203" x2="367.6" y2="203" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="355" y1="210" x2="369" y2="210" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="355" y1="217" x2="369" y2="217" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <g ><rect x="536" y="192" width="28" height="38" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="543" y1="201" x2="555.6" y2="201" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="543" y1="208" x2="557" y2="208" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="543" y1="215" x2="557" y2="215" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="543" y1="222" x2="557" y2="222" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <path d="M322 232 Q360 266 398 232 Z" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M512 232 Q550 266 588 232 Z" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="636" y="288" width="88" height="12" rx="4" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="657" y="212" width="46" height="76" fill="#9DB6EE"/>
+    <path d="M655 288 V150 H705 V288" fill="none" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="655" y1="212" x2="705" y2="212" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M650 150 H710" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="684" y1="166" x2="702" y2="166" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="692" y1="179" x2="702" y2="179" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="684" y1="192" x2="702" y2="192" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="692" y1="205" x2="702" y2="205" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="684" y1="218" x2="702" y2="218" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="692" y1="231" x2="702" y2="231" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="684" y1="244" x2="702" y2="244" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="692" y1="257" x2="702" y2="257" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="684" y1="270" x2="702" y2="270" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M817 246 V262 a11 11 0 0 0 22 0 V246 Z" fill="#9DB6EE"/><path d="M817 150 V262 a11 11 0 0 0 22 0 V150" fill="none" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="813" y="143" width="30" height="8" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M855 222 V262 a11 11 0 0 0 22 0 V222 Z" fill="#FF8A6B"/><path d="M855 150 V262 a11 11 0 0 0 22 0 V150" fill="none" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="851" y="143" width="30" height="8" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M893 236 V262 a11 11 0 0 0 22 0 V236 Z" fill="#9DB6EE"/><path d="M893 150 V262 a11 11 0 0 0 22 0 V150" fill="none" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="889" y="143" width="30" height="8" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M931 214 V262 a11 11 0 0 0 22 0 V214 Z" fill="#FFE4DC"/><path d="M931 150 V262 a11 11 0 0 0 22 0 V150" fill="none" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="927" y="143" width="30" height="8" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M969 150 V262 a11 11 0 0 0 22 0 V150" fill="none" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="965" y="143" width="30" height="8" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="790" y="208" width="226" height="14" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="796" y="222" width="10" height="62" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1000" y="222" width="10" height="62" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="790" y="284" width="226" height="16" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="1102" y1="300" x2="1116" y2="190" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="1198" y1="300" x2="1184" y2="190" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1120" y="284" width="60" height="16" rx="4" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1141" y="238" width="18" height="46" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M1150 202 C1134 222 1140 238 1150 238 C1160 238 1166 222 1150 202 Z" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1094" y="184" width="112" height="9" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M1119 142 H1181 L1171 184 H1129 Z" fill="#FFE4DC" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="rotate(10 1149 144)"><rect x="1136" y="112" width="26" height="32" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="1143" y1="121" x2="1154.7" y2="121" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="1143" y1="128" x2="1155" y2="128" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="1143" y1="135" x2="1155" y2="135" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <rect x="1112" y="136" width="76" height="9" rx="4" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1292" y="60" width="190" height="240" rx="10" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1306" y="76" width="150" height="44" rx="5" fill="#E6EEFB" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="1362" y="94" width="38" height="8" rx="4" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="1318" y="103" font-family="Geist Mono, monospace" font-size="12" fill="#0F1B33">A</text><rect x="1306" y="130" width="150" height="44" rx="5" fill="#E6EEFB" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="1362" y="148" width="38" height="8" rx="4" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="1318" y="157" font-family="Geist Mono, monospace" font-size="12" fill="#0F1B33">B</text><rect x="1306" y="184" width="150" height="44" rx="5" fill="#E6EEFB" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="1362" y="202" width="38" height="8" rx="4" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="1318" y="211" font-family="Geist Mono, monospace" font-size="12" fill="#0F1B33">C</text><rect x="1306" y="238" width="150" height="44" rx="5" fill="#E6EEFB" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="1362" y="256" width="38" height="8" rx="4" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="1318" y="265" font-family="Geist Mono, monospace" font-size="12" fill="#0F1B33">D</text></svg>
+  </header>
+  <div class="op-body">
+    <div class="op-tiles">
+      <div class="plaque"><div class="plaque__inner"><svg class="" viewBox="0 0 200 172" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path d="M44 156 H170 L186 166 H60 Z" fill="#0F1B33"/>
+    <rect x="38" y="146" width="132" height="12" rx="5" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g ><rect x="74" y="104" width="60" height="42" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="81" y1="113" x2="108" y2="113" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="81" y1="120" x2="127" y2="120" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="81" y1="127" x2="127" y2="127" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="81" y1="134" x2="127" y2="134" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <g ><rect x="80" y="92" width="56" height="14" rx="2" fill="#FFE4DC" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <path d="M52 146 V86 C52 46 76 26 104 26 C132 26 156 46 156 86 V146" fill="#FFFFFF" fill-opacity="0.35" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="104" cy="20" r="8" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M66 82 C66 60 78 46 92 40" fill="none" stroke="#9DB6EE" stroke-width="4" stroke-linecap="round"/></svg><h4>Runs in your estate</h4><p>Your index, agent and judges stay where they are.</p></div></div>
+      <div class="plaque"><div class="plaque__inner"><svg class="" viewBox="0 0 200 172" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path d="M58 158 H140 L158 168 H76 Z" fill="#0F1B33"/>
+    <path d="M52 22 H122 L144 44 V158 H52 Z" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M122 22 V44 H144" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="66" y1="62" x2="104" y2="62" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="66" y1="76" x2="128" y2="76" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="62" y="86" width="70" height="14" rx="3" fill="#FFE4DC"/>
+    <line x1="66" y1="93" x2="126" y2="93" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="66" y1="110" x2="128" y2="110" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="66" y1="124" x2="116" y2="124" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M144 70 C164 74 170 92 162 104" fill="none" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="rotate(18 168 118)">
+      <path d="M150 104 H184 V140 H150 L142 122 Z" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="152" cy="122" r="3.5" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <line x1="160" y1="116" x2="176" y2="116" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <line x1="160" y1="128" x2="172" y2="128" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    </g></svg><h4>Names the content</h4><p>Source documents behind wrong answers, with an action.</p></div></div>
+      <div class="plaque"><div class="plaque__inner"><svg class="" viewBox="0 0 210 172" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path d="M70 156 H140 L154 166 H84 Z" fill="#0F1B33"/>
+    <rect x="70" y="146" width="70" height="12" rx="4" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="99" y="52" width="12" height="94" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="40" y1="50" x2="22" y2="108" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="40" y1="50" x2="58" y2="108" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="170" y1="50" x2="152" y2="108" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="170" y1="50" x2="188" y2="108" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="26" y="42" width="158" height="9" rx="4.5" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="105" cy="44" r="9" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g ><rect x="28" y="76" width="22" height="30" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="35" y1="85" x2="44.9" y2="85" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="35" y1="92" x2="43" y2="92" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="35" y1="99" x2="43" y2="99" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <g ><rect x="160" y="76" width="22" height="30" rx="2" fill="#FFE4DC" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="167" y1="85" x2="176.9" y2="85" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="167" y1="92" x2="175" y2="92" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="167" y1="99" x2="175" y2="99" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <path d="M12 108 Q40 132 68 108 Z" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M142 108 Q170 132 198 108 Z" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg><h4>Measures the change</h4><p>Before, after and a matched sham, asked together.</p></div></div>
+    </div>
+    <div class="op-routes">
+      <div class="plaque"><div class="plaque__inner"><span class="label muted">Route one</span><h3>Your own agent</h3><ul><li>pgvector, Qdrant or Azure AI Search</li><li>Your agent over HTTP or MCP, with its trace</li><li>Fixes tried on shadow views, never the live index</li></ul></div></div>
+      <div class="plaque"><div class="plaque__inner"><span class="label muted">Route two</span><h3>Microsoft 365</h3><ul><li>One use case's SharePoint sites and questions</li><li>Assay's reference agent, inside your install</li><li>Data owners approve every change</li></ul></div></div>
+    </div>
+    <div class="op-steps">
+      <div><span class="label">1</span><strong>Fence the index</strong>A changed index fails the run.</div>
+      <div><span class="label">2</span><strong>Split the questions</strong>No question picks its own fix.</div>
+      <div><span class="label">3</span><strong>Screen pairs</strong>Kept only if it beats a sham.</div>
+      <div><span class="label">4</span><strong>Measure together</strong>Three arms, one seeded order.</div>
+      <div><span class="label">5</span><strong>Report</strong>An interval, and what it cannot show.</div>
+    </div>
+    <p class="op-limits"><strong>Stated first.</strong> Assay does not change your agent, prompt or model, and changes no content without a person. It does not measure Microsoft 365 Copilot's own answers. A report can find no significant improvement. Every result so far is from a synthetic estate.</p>
+  </div>
+  <footer class="op-foot">
+    <div><a class="wordmark" href="/assay-site/" aria-label="Assay, from Deliverance, home"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <line x1="1.5" y1="20.5" x2="24.5" y2="20.5" stroke="#0F1B33" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="3" y="9" width="7" height="11.5" rx="1" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.6"/>
+    <rect x="12.5" y="3" width="7" height="17.5" rx="1" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.6"/>
+    <line x1="23" y1="5" x2="23" y2="20.5" stroke="#0F1B33" stroke-width="1.2"/></svg><span class="wordmark__name">Assay</span><span class="wordmark__from">from Deliverance</span></a><p class="footer__line">Bring one agent and its questions.</p><p class="contact-placeholder">[contact address, set by Alex]</p></div>
+    <p style="max-width:70mm;text-align:right">Microsoft, Microsoft 365, SharePoint and Copilot are trade marks of the Microsoft group of companies. Assay is not affiliated with or endorsed by Microsoft.</p>
+  </footer>
+</article>
+</main>
+
+
+</body>
+</html>

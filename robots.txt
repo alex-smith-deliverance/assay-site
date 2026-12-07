@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alex-smith-deliverance.github.io/assay-site/sitemap.xml

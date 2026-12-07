@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Assay security: what it reads, keeps and calls</title>
+<meta name="description" content="Where Assay runs, what it keeps (ids, hashes and counts), where its model calls go, what it writes, and what is not yet on record.">
+<link rel="canonical" href="https://alex-smith-deliverance.github.io/assay-site/security/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Assay security: what it reads, keeps and calls">
+<meta property="og:description" content="Where Assay runs, what it keeps (ids, hashes and counts), where its model calls go, what it writes, and what is not yet on record.">
+<meta property="og:url" content="https://alex-smith-deliverance.github.io/assay-site/security/">
+<meta name="theme-color" content="#E6EEFB">
+<link rel="icon" href="/assay-site/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assay-site/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assay-site/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assay-site/assets/tokens.css">
+<link rel="stylesheet" href="/assay-site/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="wordmark" href="/assay-site/" aria-label="Assay, from Deliverance, home"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <line x1="1.5" y1="20.5" x2="24.5" y2="20.5" stroke="#0F1B33" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="3" y="9" width="7" height="11.5" rx="1" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.6"/>
+    <rect x="12.5" y="3" width="7" height="17.5" rx="1" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.6"/>
+    <line x1="23" y1="5" x2="23" y2="20.5" stroke="#0F1B33" stroke-width="1.2"/></svg><span class="wordmark__name">Assay</span><span class="wordmark__from">from Deliverance</span></a>
+    <nav aria-label="Main"><ul class="nav__links"><li><a href="/assay-site/#how">How it works</a></li><li><a href="/assay-site/own-agent/">Your own agent</a></li><li><a href="/assay-site/microsoft-365/">Microsoft 365</a></li><li><a href="/assay-site/security/" aria-current="page">Security</a></li><li><a href="/assay-site/#faq">FAQ</a></li></ul></nav>
+    <a class="btn btn--light" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details class="nav__menu"><summary>Menu</summary><ul><li><a href="/assay-site/#how">How it works</a></li><li><a href="/assay-site/own-agent/">Your own agent</a></li><li><a href="/assay-site/microsoft-365/">Microsoft 365</a></li><li><a href="/assay-site/security/" aria-current="page">Security</a></li><li><a href="/assay-site/#faq">FAQ</a></li><li><a href="#contact">Talk to us</a></li></ul></details>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero grid-wash">
+  <div class="wrap page-hero__grid">
+    <div>
+      <span class="eyebrow">Security and data handling</span>
+      <h1>Built to run where your content already is.</h1>
+      <p class="lede">For the reviewer who approves the run. What Assay reads, what it keeps, where its calls go, and what is not yet on record.</p>
+      <div class="actions"><a class="btn" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+    <svg class="" viewBox="0 0 200 172" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path d="M44 156 H170 L186 166 H60 Z" fill="#0F1B33"/>
+    <rect x="38" y="146" width="132" height="12" rx="5" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g ><rect x="74" y="104" width="60" height="42" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="81" y1="113" x2="108" y2="113" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="81" y1="120" x2="127" y2="120" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="81" y1="127" x2="127" y2="127" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="81" y1="134" x2="127" y2="134" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <g ><rect x="80" y="92" width="56" height="14" rx="2" fill="#FFE4DC" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <path d="M52 146 V86 C52 46 76 26 104 26 C132 26 156 46 156 86 V146" fill="#FFFFFF" fill-opacity="0.35" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="104" cy="20" r="8" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M66 82 C66 60 78 46 92 40" fill="none" stroke="#9DB6EE" stroke-width="4" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="facts" style="margin-top:0">
+      <div class="plaque "><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><h4>Where it runs</h4><p>On your own agent: one container image beside your store and agent. On Microsoft 365: one install per organisation in your own cloud account, run by your administrator. Assay staff hold no standing access.</p></div></div>
+      <div class="plaque "><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><h4>What it keeps</h4><p>Ids, hashes, edges and counts. Chunk text is read through a port at run time and never written to the run directory. A test of a full synthetic run searches every file it writes for chunk text.</p></div></div>
+      <div class="plaque "><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><h4>Where its calls go</h4><p>Judge and model calls go through a guard that refuses any address outside your estate. An agent endpoint outside it needs https, is refused on redirect, and must be on an allow-list recorded in the run.</p></div></div>
+      <div class="plaque "><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><h4>What it writes</h4><p>On your own agent: shadow views only, with a separate credential limited to names Assay owns, removed at the end of every run. On Microsoft 365: nothing in your sites without a data owner's approval.</p></div></div>
+      <div class="plaque "><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><h4>Audit on an install</h4><p>Every audit event is a row of a hash chain. The chain head is signed and anchored to a write-once store you control, and an offline verifier checks an exported evidence pack with no network.</p></div></div>
+      <div class="plaque "><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><h4>Secrets in output</h4><p>No refusal or preflight line prints a secret, chunk text, question text or key fact.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section grid-canvas" style="border-top:1px solid var(--ink)">
+  <div class="wrap limits">
+    <div>
+      <span class="eyebrow">Not yet on record</span>
+      <h2>What we cannot show you today.</h2>
+      <p class="lede">Stated here so you do not have to ask.</p>
+    </div>
+    <ol>
+      <li><div><strong>No customer install yet.</strong><span>Both routes are built and tested on synthetic estates. None has run on a customer's content.</span></div></li>
+      <li><div><strong>No certification on record.</strong><span>Assay does not hold a security certification today. An install Assay operates for you waits for one.</span></div></li>
+      <li><div><strong>No penetration test summary yet.</strong><span>We will name it here once one exists.</span></div></li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="wordmark" href="/assay-site/" aria-label="Assay, from Deliverance, home"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <line x1="1.5" y1="20.5" x2="24.5" y2="20.5" stroke="#0F1B33" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="3" y="9" width="7" height="11.5" rx="1" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.6"/>
+    <rect x="12.5" y="3" width="7" height="17.5" rx="1" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.6"/>
+    <line x1="23" y1="5" x2="23" y2="20.5" stroke="#0F1B33" stroke-width="1.2"/></svg><span class="wordmark__name">Assay</span><span class="wordmark__from">from Deliverance</span></a>
+        <p class="footer__line">Find the content behind your AI's wrong answers.</p>
+        <a class="btn" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="contact-placeholder">[contact address, set by Alex]</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/assay-site/#how">How it works</a></li>
+            <li><a href="/assay-site/#method">The method</a></li>
+            <li><a href="/assay-site/#limits">What it will not do</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Routes</h4>
+          <ul>
+            <li><a href="/assay-site/own-agent/">Your own agent</a></li>
+            <li><a href="/assay-site/microsoft-365/">Microsoft 365</a></li>
+            <li><a href="/assay-site/security/">Security</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Material</h4>
+          <ul>
+            <li><a href="/assay-site/collateral/one-pager/">One-pager</a></li>
+            <li><a href="/assay-site/#faq">Questions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>Assay, from Deliverance. Every result shown on this site is from a synthetic estate.</span>
+      <span>Microsoft, Microsoft 365, SharePoint and Copilot are trade marks of the Microsoft group of companies. Assay is not affiliated with or endorsed by Microsoft.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assay-site/assets/site.js" defer></script>
+</body>
+</html>

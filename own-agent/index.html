@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Assay for your own agent: measure content on the index it reads</title>
+<meta name="description" content="Measure which content in your own vector index makes your retrieval-backed agent answer wrongly. pgvector, Qdrant or Azure AI Search; fixes tried on shadow views; runs in your estate.">
+<link rel="canonical" href="https://alex-smith-deliverance.github.io/assay-site/own-agent/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Assay for your own agent: measure content on the index it reads">
+<meta property="og:description" content="Measure which content in your own vector index makes your retrieval-backed agent answer wrongly. pgvector, Qdrant or Azure AI Search; fixes tried on shadow views; runs in your estate.">
+<meta property="og:url" content="https://alex-smith-deliverance.github.io/assay-site/own-agent/">
+<meta name="theme-color" content="#E6EEFB">
+<link rel="icon" href="/assay-site/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assay-site/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assay-site/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assay-site/assets/tokens.css">
+<link rel="stylesheet" href="/assay-site/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="wordmark" href="/assay-site/" aria-label="Assay, from Deliverance, home"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <line x1="1.5" y1="20.5" x2="24.5" y2="20.5" stroke="#0F1B33" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="3" y="9" width="7" height="11.5" rx="1" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.6"/>
+    <rect x="12.5" y="3" width="7" height="17.5" rx="1" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.6"/>
+    <line x1="23" y1="5" x2="23" y2="20.5" stroke="#0F1B33" stroke-width="1.2"/></svg><span class="wordmark__name">Assay</span><span class="wordmark__from">from Deliverance</span></a>
+    <nav aria-label="Main"><ul class="nav__links"><li><a href="/assay-site/#how">How it works</a></li><li><a href="/assay-site/own-agent/" aria-current="page">Your own agent</a></li><li><a href="/assay-site/microsoft-365/">Microsoft 365</a></li><li><a href="/assay-site/security/">Security</a></li><li><a href="/assay-site/#faq">FAQ</a></li></ul></nav>
+    <a class="btn btn--light" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details class="nav__menu"><summary>Menu</summary><ul><li><a href="/assay-site/#how">How it works</a></li><li><a href="/assay-site/own-agent/" aria-current="page">Your own agent</a></li><li><a href="/assay-site/microsoft-365/">Microsoft 365</a></li><li><a href="/assay-site/security/">Security</a></li><li><a href="/assay-site/#faq">FAQ</a></li><li><a href="#contact">Talk to us</a></li></ul></details>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero grid-wash">
+  <div class="wrap page-hero__grid">
+    <div>
+      <span class="eyebrow">Route one: your own agent</span>
+      <h1>Measure the agent you built, on the index it reads.</h1>
+      <p class="lede">For teams running a retrieval-backed agent over their own vector store. Assay reaches your index and your agent through ports, tries each fix on a shadow view, and leaves your live index as it was.</p>
+      <div class="actions"><a class="btn" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="text-link" href="/assay-site/#how">How a run works</a></div>
+    </div>
+    <svg class="path__art" viewBox="0 0 210 140" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path d="M36 122 H138 L156 132 H54 Z" fill="#0F1B33"/>
+    <path d="M30 86 V112 C30 124 130 124 130 112 V86" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="80" cy="86" rx="50" ry="12" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 58 V84 C30 96 130 96 130 84 V58" fill="#9DB6EE" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="80" cy="58" rx="50" ry="12" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 30 V56 C30 68 130 68 130 56 V30" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="80" cy="30" rx="50" ry="12" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M130 72 H160" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="160" y="60" width="26" height="24" rx="4" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="186" y1="66" x2="198" y2="66" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="186" y1="78" x2="198" y2="78" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">What you bring</span>
+    <h2>Six things, all of them yours already.</h2>
+    <div class="facts">
+      <div class="plaque "><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><h4>Your vector index</h4><p>PostgreSQL with pgvector, Qdrant or Azure AI Search. Read access for the run, and a separate write credential limited to the shadow views Assay names.</p></div></div>
+      <div class="plaque "><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><h4>Your agent</h4><p>An OpenAI-compatible chat completions endpoint over HTTP, or one MCP tool call per question. One deployment for each agent slot: the live index and two shadow views.</p></div></div>
+      <div class="plaque "><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><h4>Its trace</h4><p>The agent's OpenTelemetry retrieval spans, so the chunks behind each answer come from the agent itself. A run is refused when fewer than 95% of retrieved items resolve to your index.</p></div></div>
+      <div class="plaque "><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><h4>Your questions</h4><p>The questions the agent should answer, each with the key facts a correct answer must contain. Nobody on your side grades answers.</p></div></div>
+      <div class="plaque "><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><h4>Two judge models</h4><p>Two language models of different families, reachable inside your estate. Assay checks they are of different families before any call.</p></div></div>
+      <div class="plaque "><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><h4>One engineer</h4><p>Someone to run one container image beside the store and the agent. A smaller question set first shows the report and the judging spend.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section grid-canvas" style="border-block:1px solid var(--ink)">
+  <div class="wrap two-col">
+    <div>
+      <span class="eyebrow">Before anything runs</span>
+      <h2>A preflight that writes nothing.</h2>
+      <p class="lede">Fifteen checks, in order, from configuration to judge independence. It asks your agent one question and each judge one small grading question, creates no shadow view, and gives a fix line for every warning.</p>
+    </div>
+    <figure class="frame mock" style="margin:0"><div class="frame__body"><div class="frame__bar"><span>Preflight</span><span class="tag tag--ink">0 failed</span></div><pre class="term"><span class="p">$</span> assay-evals shadow-view preflight
+<span class="dim">writes nothing to the store</span>
+
+<span class="ok">pass </span> config
+<span class="ok">pass </span> secrets
+<span class="ok">pass </span> store-read
+<span class="ok">pass </span> store-write
+<span class="w">warn </span> leftover-shadows
+      <span class="dim">fix: assay-evals shadow-view shadows destroy --all</span>
+<span class="ok">pass </span> document-ids
+<span class="ok">pass </span> reference-set
+<span class="ok">pass </span> agent-endpoints
+<span class="ok">pass </span> agent-answer
+<span class="ok">pass </span> trace-receiver
+<span class="ok">pass </span> trace-spans
+<span class="ok">pass </span> resolved-fraction
+<span class="ok">pass </span> judge
+<span class="ok">pass </span> judge-independence
+<span class="ok">pass </span> questions</pre></div><figcaption><span class="label frame__caption">Illustrative, synthetic estate</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <span class="eyebrow">What you get</span>
+      <h2>A report you can check line by line.</h2>
+      <p class="lede">The gain with its 95% interval, the comparison against the sham, the noise floor, judge disagreement and judging spend, and the seeds that reproduce it. Each confirmed unit lists its chunk and document ids with a proposed action. Add <code>--html</code> for one self-contained page with no script and no network request.</p>
+    </div>
+    <figure class="frame mock" style="margin:0"><div class="frame__body"><div class="frame__bar"><span>Report</span><span class="tag tag--good">gain measured</span></div><div class="report">
+    <span class="label muted">Verdict</span>
+    <span class="report__verdict">More answers improved than got worse</span>
+    <div><div class="interval" aria-hidden="true"><span class="interval__bar"></span><span class="interval__dot"></span></div><div class="interval__legend"><span>worse</span><span>no change</span><span>better</span></div></div>
+    <dl class="report__rows">
+      <dt>Attribution</dt><dd>After beat the sham</dd>
+      <dt>Rung</dt><dd>1: chunk ids from your agent's own trace</dd>
+      <dt>Judges</dt><dd>Two model families; disagreement under the 20% limit</dd>
+      <dt>Cross-fitting</dt><dd>Each fold's fixes chosen on the other fold</dd>
+    </dl>
+    <div class="cannot"><strong>What this report cannot show</strong><ul><li>Effects too small for this many questions to detect</li><li>Whether content outside the question set is better</li><li>Whether another agent or model would gain the same</li></ul></div>
+  </div></div><figcaption><span class="label frame__caption">Illustrative, synthetic estate</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="section final grid-canvas center">
+  <div class="wrap">
+    <h2>Start with one agent and a small question set.</h2>
+    <p class="lede">We will help you write the configuration and read the first report.</p>
+    <div class="actions"><a class="btn" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</section>
+</main>
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="wordmark" href="/assay-site/" aria-label="Assay, from Deliverance, home"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <line x1="1.5" y1="20.5" x2="24.5" y2="20.5" stroke="#0F1B33" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="3" y="9" width="7" height="11.5" rx="1" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.6"/>
+    <rect x="12.5" y="3" width="7" height="17.5" rx="1" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.6"/>
+    <line x1="23" y1="5" x2="23" y2="20.5" stroke="#0F1B33" stroke-width="1.2"/></svg><span class="wordmark__name">Assay</span><span class="wordmark__from">from Deliverance</span></a>
+        <p class="footer__line">Find the content behind your AI's wrong answers.</p>
+        <a class="btn" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="contact-placeholder">[contact address, set by Alex]</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/assay-site/#how">How it works</a></li>
+            <li><a href="/assay-site/#method">The method</a></li>
+            <li><a href="/assay-site/#limits">What it will not do</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Routes</h4>
+          <ul>
+            <li><a href="/assay-site/own-agent/">Your own agent</a></li>
+            <li><a href="/assay-site/microsoft-365/">Microsoft 365</a></li>
+            <li><a href="/assay-site/security/">Security</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Material</h4>
+          <ul>
+            <li><a href="/assay-site/collateral/one-pager/">One-pager</a></li>
+            <li><a href="/assay-site/#faq">Questions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>Assay, from Deliverance. Every result shown on this site is from a synthetic estate.</span>
+      <span>Microsoft, Microsoft 365, SharePoint and Copilot are trade marks of the Microsoft group of companies. Assay is not affiliated with or endorsed by Microsoft.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assay-site/assets/site.js" defer></script>
+</body>
+</html>

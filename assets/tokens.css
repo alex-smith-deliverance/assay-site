@@ -1,0 +1,17 @@
+/* Written by src/build.mjs from src/palette.mjs. Edit the palette, not this file. */
+:root {
+  --canvas: #F8FAFE;
+  --wash: #E6EEFB;
+  --grid: #D3E0F5;
+  --grid-soft: #E3EBF8;
+  --white: #FFFFFF;
+  --ink: #0F1B33;
+  --muted: #4A5872;
+  --blue: #2D5BD7;
+  --blue-soft: #9DB6EE;
+  --coral: #FF8A6B;
+  --coral-wash: #FFE4DC;
+  --good: #0B7A55;
+  --bad: #B4232C;
+  --warn: #8F5200;
+}

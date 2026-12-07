@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Assay: find the content behind your AI's wrong answers</title>
+<meta name="description" content="Assay traces wrong answers from a retrieval-backed AI agent to the content behind them, tests each fix against a control and reports the change as an interval. It runs in your own estate.">
+<link rel="canonical" href="https://alex-smith-deliverance.github.io/assay-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Assay: find the content behind your AI's wrong answers">
+<meta property="og:description" content="Assay traces wrong answers from a retrieval-backed AI agent to the content behind them, tests each fix against a control and reports the change as an interval. It runs in your own estate.">
+<meta property="og:url" content="https://alex-smith-deliverance.github.io/assay-site/">
+<meta name="theme-color" content="#E6EEFB">
+<link rel="icon" href="/assay-site/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assay-site/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assay-site/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assay-site/assets/tokens.css">
+<link rel="stylesheet" href="/assay-site/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="wordmark" href="/assay-site/" aria-label="Assay, from Deliverance, home"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <line x1="1.5" y1="20.5" x2="24.5" y2="20.5" stroke="#0F1B33" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="3" y="9" width="7" height="11.5" rx="1" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.6"/>
+    <rect x="12.5" y="3" width="7" height="17.5" rx="1" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.6"/>
+    <line x1="23" y1="5" x2="23" y2="20.5" stroke="#0F1B33" stroke-width="1.2"/></svg><span class="wordmark__name">Assay</span><span class="wordmark__from">from Deliverance</span></a>
+    <nav aria-label="Main"><ul class="nav__links"><li><a href="/assay-site/#how">How it works</a></li><li><a href="/assay-site/own-agent/">Your own agent</a></li><li><a href="/assay-site/microsoft-365/">Microsoft 365</a></li><li><a href="/assay-site/security/">Security</a></li><li><a href="/assay-site/#faq">FAQ</a></li></ul></nav>
+    <a class="btn btn--light" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <details class="nav__menu"><summary>Menu</summary><ul><li><a href="/assay-site/#how">How it works</a></li><li><a href="/assay-site/own-agent/">Your own agent</a></li><li><a href="/assay-site/microsoft-365/">Microsoft 365</a></li><li><a href="/assay-site/security/">Security</a></li><li><a href="/assay-site/#faq">FAQ</a></li><li><a href="#contact">Talk to us</a></li></ul></details>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero grid-wash center">
+  <div class="wrap">
+    <span class="eyebrow">Content measurement for retrieval-backed AI agents</span>
+    <h1>Find the content behind your AI's wrong answers.</h1>
+    <p class="lede">Assay traces each wrong answer to the documents your agent retrieved, tests every fix against a control, and reports the change in answer accuracy as an interval. It runs in your own estate.</p>
+    <div class="actions"><a class="btn" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="text-link" href="#how">See how it works</a></div>
+  </div>
+  <svg class="hero__art" viewBox="0 0 1440 412" role="img" aria-label="Line drawing of an assay bench: binders of documents, a balance weighing documents, a measuring cylinder, a rack of test tubes, a crucible over a burner and a sample cabinet." xmlns="http://www.w3.org/2000/svg">
+    <rect x="-10" y="322" width="1460" height="90" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="330" y1="322" x2="330" y2="412" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="660" y1="322" x2="660" y2="412" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="990" y1="322" x2="990" y2="412" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="1320" y1="322" x2="1320" y2="412" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="133" y="338" width="64" height="10" rx="5" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="463" y="338" width="64" height="10" rx="5" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="793" y="338" width="64" height="10" rx="5" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="1123" y="338" width="64" height="10" rx="5" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="-10" y="300" width="1460" height="22" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M84 300 H236 L258 315 H106 Z" fill="#0F1B33"/><path d="M405 300 H505 L527 315 H427 Z" fill="#0F1B33"/><path d="M636 300 H724 L746 315 H658 Z" fill="#0F1B33"/><path d="M790 300 H1016 L1038 315 H812 Z" fill="#0F1B33"/><path d="M1100 300 H1200 L1222 315 H1122 Z" fill="#0F1B33"/><path d="M1292 300 H1430 L1452 315 H1314 Z" fill="#0F1B33"/>
+    
+    <rect x="80" y="168" width="46" height="132" rx="4" fill="#9DB6EE" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="90" y="186" width="26" height="36" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="103" cy="272" r="6" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="130" y="186" width="46" height="114" rx="4" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="140" y="204" width="26" height="30" rx="2" fill="#E6EEFB" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="153" cy="276" r="6" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="rotate(13 182 300)">
+      <rect x="182" y="176" width="46" height="124" rx="4" fill="#FFE4DC" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="192" y="194" width="26" height="34" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="205" cy="274" r="6" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <rect x="405" y="284" width="100" height="16" rx="4" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="449" y="152" width="12" height="132" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="360" y1="150" x2="334" y2="232" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="360" y1="150" x2="386" y2="232" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="550" y1="150" x2="524" y2="232" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="550" y1="150" x2="576" y2="232" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="345" y="141" width="220" height="10" rx="5" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="455" cy="144" r="10" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="rotate(-8 350 228)"><rect x="336" y="190" width="28" height="38" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="343" y1="199" x2="355.6" y2="199" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="343" y1="206" x2="357" y2="206" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="343" y1="213" x2="357" y2="213" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="343" y1="220" x2="357" y2="220" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <g transform="rotate(6 362 230)"><rect x="348" y="194" width="28" height="36" rx="2" fill="#FFE4DC" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="355" y1="203" x2="367.6" y2="203" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="355" y1="210" x2="369" y2="210" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="355" y1="217" x2="369" y2="217" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <g ><rect x="536" y="192" width="28" height="38" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="543" y1="201" x2="555.6" y2="201" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="543" y1="208" x2="557" y2="208" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="543" y1="215" x2="557" y2="215" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="543" y1="222" x2="557" y2="222" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <path d="M322 232 Q360 266 398 232 Z" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M512 232 Q550 266 588 232 Z" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="636" y="288" width="88" height="12" rx="4" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="657" y="212" width="46" height="76" fill="#9DB6EE"/>
+    <path d="M655 288 V150 H705 V288" fill="none" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="655" y1="212" x2="705" y2="212" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M650 150 H710" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="684" y1="166" x2="702" y2="166" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="692" y1="179" x2="702" y2="179" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="684" y1="192" x2="702" y2="192" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="692" y1="205" x2="702" y2="205" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="684" y1="218" x2="702" y2="218" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="692" y1="231" x2="702" y2="231" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="684" y1="244" x2="702" y2="244" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="692" y1="257" x2="702" y2="257" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="684" y1="270" x2="702" y2="270" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M817 246 V262 a11 11 0 0 0 22 0 V246 Z" fill="#9DB6EE"/><path d="M817 150 V262 a11 11 0 0 0 22 0 V150" fill="none" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="813" y="143" width="30" height="8" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M855 222 V262 a11 11 0 0 0 22 0 V222 Z" fill="#FF8A6B"/><path d="M855 150 V262 a11 11 0 0 0 22 0 V150" fill="none" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="851" y="143" width="30" height="8" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M893 236 V262 a11 11 0 0 0 22 0 V236 Z" fill="#9DB6EE"/><path d="M893 150 V262 a11 11 0 0 0 22 0 V150" fill="none" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="889" y="143" width="30" height="8" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M931 214 V262 a11 11 0 0 0 22 0 V214 Z" fill="#FFE4DC"/><path d="M931 150 V262 a11 11 0 0 0 22 0 V150" fill="none" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="927" y="143" width="30" height="8" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M969 150 V262 a11 11 0 0 0 22 0 V150" fill="none" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="965" y="143" width="30" height="8" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="790" y="208" width="226" height="14" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="796" y="222" width="10" height="62" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1000" y="222" width="10" height="62" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="790" y="284" width="226" height="16" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="1102" y1="300" x2="1116" y2="190" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="1198" y1="300" x2="1184" y2="190" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1120" y="284" width="60" height="16" rx="4" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1141" y="238" width="18" height="46" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M1150 202 C1134 222 1140 238 1150 238 C1160 238 1166 222 1150 202 Z" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1094" y="184" width="112" height="9" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M1119 142 H1181 L1171 184 H1129 Z" fill="#FFE4DC" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="rotate(10 1149 144)"><rect x="1136" y="112" width="26" height="32" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="1143" y1="121" x2="1154.7" y2="121" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="1143" y1="128" x2="1155" y2="128" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="1143" y1="135" x2="1155" y2="135" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <rect x="1112" y="136" width="76" height="9" rx="4" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1292" y="60" width="190" height="240" rx="10" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1306" y="76" width="150" height="44" rx="5" fill="#E6EEFB" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="1362" y="94" width="38" height="8" rx="4" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="1318" y="103" font-family="Geist Mono, monospace" font-size="12" fill="#0F1B33">A</text><rect x="1306" y="130" width="150" height="44" rx="5" fill="#E6EEFB" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="1362" y="148" width="38" height="8" rx="4" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="1318" y="157" font-family="Geist Mono, monospace" font-size="12" fill="#0F1B33">B</text><rect x="1306" y="184" width="150" height="44" rx="5" fill="#E6EEFB" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="1362" y="202" width="38" height="8" rx="4" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="1318" y="211" font-family="Geist Mono, monospace" font-size="12" fill="#0F1B33">C</text><rect x="1306" y="238" width="150" height="44" rx="5" fill="#E6EEFB" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="1362" y="256" width="38" height="8" rx="4" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="1318" y="265" font-family="Geist Mono, monospace" font-size="12" fill="#0F1B33">D</text></svg>
+</section>
+
+<section class="section">
+  <div class="wrap plaques">
+    <div class="plaque plaque--tile"><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><svg class="" viewBox="0 0 200 172" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path d="M44 156 H170 L186 166 H60 Z" fill="#0F1B33"/>
+    <rect x="38" y="146" width="132" height="12" rx="5" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g ><rect x="74" y="104" width="60" height="42" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="81" y1="113" x2="108" y2="113" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="81" y1="120" x2="127" y2="120" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="81" y1="127" x2="127" y2="127" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="81" y1="134" x2="127" y2="134" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <g ><rect x="80" y="92" width="56" height="14" rx="2" fill="#FFE4DC" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <path d="M52 146 V86 C52 46 76 26 104 26 C132 26 156 46 156 86 V146" fill="#FFFFFF" fill-opacity="0.35" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="104" cy="20" r="8" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M66 82 C66 60 78 46 92 40" fill="none" stroke="#9DB6EE" stroke-width="4" stroke-linecap="round"/></svg><h4>Runs in your estate</h4><p>Your index, your agent and your judge models stay where they are. Assay reads chunk text at run time and does not store it.</p></div></div>
+    <div class="plaque plaque--tile"><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><svg class="" viewBox="0 0 200 172" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path d="M58 158 H140 L158 168 H76 Z" fill="#0F1B33"/>
+    <path d="M52 22 H122 L144 44 V158 H52 Z" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M122 22 V44 H144" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="66" y1="62" x2="104" y2="62" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="66" y1="76" x2="128" y2="76" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="62" y="86" width="70" height="14" rx="3" fill="#FFE4DC"/>
+    <line x1="66" y1="93" x2="126" y2="93" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="66" y1="110" x2="128" y2="110" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="66" y1="124" x2="116" y2="124" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M144 70 C164 74 170 92 162 104" fill="none" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="rotate(18 168 118)">
+      <path d="M150 104 H184 V140 H150 L142 122 Z" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="152" cy="122" r="3.5" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <line x1="160" y1="116" x2="176" y2="116" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <line x1="160" y1="128" x2="172" y2="128" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    </g></svg><h4>Names the content</h4><p>Every finding names the source documents behind a wrong answer, and the action it proposes: cut, replace with current, or fix.</p></div></div>
+    <div class="plaque plaque--tile"><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><svg class="" viewBox="0 0 210 172" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path d="M70 156 H140 L154 166 H84 Z" fill="#0F1B33"/>
+    <rect x="70" y="146" width="70" height="12" rx="4" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="99" y="52" width="12" height="94" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="40" y1="50" x2="22" y2="108" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="40" y1="50" x2="58" y2="108" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="170" y1="50" x2="152" y2="108" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="170" y1="50" x2="188" y2="108" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="26" y="42" width="158" height="9" rx="4.5" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="105" cy="44" r="9" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g ><rect x="28" y="76" width="22" height="30" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="35" y1="85" x2="44.9" y2="85" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="35" y1="92" x2="43" y2="92" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="35" y1="99" x2="43" y2="99" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <g ><rect x="160" y="76" width="22" height="30" rx="2" fill="#FFE4DC" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="167" y1="85" x2="176.9" y2="85" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="167" y1="92" x2="175" y2="92" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/><line x1="167" y1="99" x2="175" y2="99" stroke="#0F1B33" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g>
+    <path d="M12 108 Q40 132 68 108 Z" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M142 108 Q170 132 198 108 Z" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg><h4>Measures the change</h4><p>Before, after and a matched sham are asked together, so a gain is credited to the fix and not to chance.</p></div></div>
+  </div>
+</section>
+
+<section class="section grid-canvas" id="routes" style="border-block:1px solid var(--ink)">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Two routes, one measurement</span>
+      <h2>Start from the agent you already run.</h2>
+      <p class="lede">Both routes share the statistics, the judges and the report. They differ in which agent is measured and how a fix is applied.</p>
+    </div>
+    <div class="paths">
+      <div class="plaque path"><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><svg class="path__art" viewBox="0 0 210 140" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path d="M36 122 H138 L156 132 H54 Z" fill="#0F1B33"/>
+    <path d="M30 86 V112 C30 124 130 124 130 112 V86" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="80" cy="86" rx="50" ry="12" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 58 V84 C30 96 130 96 130 84 V58" fill="#9DB6EE" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="80" cy="58" rx="50" ry="12" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 30 V56 C30 68 130 68 130 56 V30" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="80" cy="30" rx="50" ry="12" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M130 72 H160" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="160" y="60" width="26" height="24" rx="4" fill="#FF8A6B" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="186" y1="66" x2="198" y2="66" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="186" y1="78" x2="198" y2="78" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="label muted">Route one</span>
+        <h3>Your own agent</h3>
+        <p class="muted">For teams that run a retrieval-backed agent over their own vector index.</p>
+        <ul>
+          <li>PostgreSQL with pgvector, Qdrant or Azure AI Search</li>
+          <li>Your agent over HTTP or MCP, with its OpenTelemetry trace</li>
+          <li>One container image, run by your engineer</li>
+          <li>Fixes tried on shadow views, never on your live index</li>
+        </ul>
+        <div class="actions"><a class="btn btn--light" href="/assay-site/own-agent/">Your own agent <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
+      <div class="plaque path"><div class="plaque__inner"><span class="plaque__screws" aria-hidden="true"></span><svg class="path__art" viewBox="0 0 210 140" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path d="M30 122 H176 L192 132 H46 Z" fill="#0F1B33"/>
+    <path d="M46 30 H76 L82 20 H126 V90 H46 Z" fill="#FFE4DC" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M66 44 H96 L102 34 H146 V104 H66 Z" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M86 58 H116 L122 48 H166 V118 H86 Z" fill="#E6EEFB" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M24 70 H184 L176 122 H32 Z" fill="#FFFFFF" stroke="#0F1B33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="86" y="88" width="36" height="10" rx="5" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="label muted">Route two</span>
+        <h3>Microsoft 365</h3>
+        <p class="muted">For teams rolling out AI over SharePoint who need to know which documents to fix first.</p>
+        <ul>
+          <li>One use case: its SharePoint sites and its approved questions</li>
+          <li>Assay's reference agent answers over a snapshot in your install</li>
+          <li>Data owners approve every change before it is applied</li>
+          <li>A stop or go point after the first measurement</li>
+        </ul>
+        <div class="actions"><a class="btn btn--light" href="/assay-site/microsoft-365/">Microsoft 365 <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="views grid-canvas" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title" class="center" style="padding-top:110px">From a wrong answer to a measured change</h2>
+    <article class="view">
+      <div class="view__text">
+        <span class="digit" aria-hidden="true">01</span>
+        <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+        <span class="eyebrow">Check</span>
+        <h3>Check everything before a run</h3>
+        <p class="lede">One command reads your configuration, your store, your agent, its trace and your judges, and writes nothing. Every warning carries the line that fixes it.</p>
+      </div>
+      <div class="view__frame"><figure class="frame mock" style="margin:0"><div class="frame__body"><div class="frame__bar"><span>Preflight</span><span class="tag tag--ink">0 failed</span></div><pre class="term"><span class="p">$</span> assay-evals shadow-view preflight
+<span class="dim">writes nothing to the store</span>
+
+<span class="ok">pass </span> config
+<span class="ok">pass </span> secrets
+<span class="ok">pass </span> store-read
+<span class="ok">pass </span> store-write
+<span class="w">warn </span> leftover-shadows
+      <span class="dim">fix: assay-evals shadow-view shadows destroy --all</span>
+<span class="ok">pass </span> document-ids
+<span class="ok">pass </span> reference-set
+<span class="ok">pass </span> agent-endpoints
+<span class="ok">pass </span> agent-answer
+<span class="ok">pass </span> trace-receiver
+<span class="ok">pass </span> trace-spans
+<span class="ok">pass </span> resolved-fraction
+<span class="ok">pass </span> judge
+<span class="ok">pass </span> judge-independence
+<span class="ok">pass </span> questions</pre></div><figcaption><span class="label frame__caption">Illustrative, synthetic estate</span></figcaption></figure></div>
+    </article><article class="view">
+      <div class="view__text">
+        <span class="digit" aria-hidden="true">02</span>
+        <div class="dots" aria-hidden="true"><span></span><span class="on"></span><span></span><span></span></div>
+        <span class="eyebrow">Trace</span>
+        <h3>Trace wrong answers back to the content</h3>
+        <p class="lede">Chunk ids come from your agent's own trace, not a guess. Assay groups them into source documents that repeat, disagree or have been replaced, ranked by the wrong answers that retrieved them.</p>
+      </div>
+      <div class="view__frame"><figure class="frame mock" style="margin:0"><div class="frame__body"><div class="frame__bar"><span>Document pairs behind wrong answers</span><span class="label muted">ranked</span></div><table class="mock-table"><thead><tr><th>Relation</th><th>Source documents</th><th>Wrong answers</th><th>Proposed action</th></tr></thead><tbody><tr><td><span class="tag tag--warn">stale</span></td><td><span class="mono">refunds-policy-2023.pdf</span><br><span class="muted">replaced by refunds-policy-2025.pdf</span></td><td class="mono">9</td><td>replace with current</td></tr><tr><td><span class="tag tag--bad">contradiction</span></td><td><span class="mono">travel-expenses.docx</span><br><span class="muted">expenses-faq.html</span></td><td class="mono">6</td><td>fix needed</td></tr><tr><td><span class="tag tag--ink">duplicate</span></td><td><span class="mono">onboarding-guide.pdf</span><br><span class="muted">three copies in two folders</span></td><td class="mono">4</td><td>cut</td></tr></tbody></table></div><figcaption><span class="label frame__caption">Illustrative, synthetic estate</span></figcaption></figure></div>
+    </article><article class="view">
+      <div class="view__text">
+        <span class="digit" aria-hidden="true">03</span>
+        <div class="dots" aria-hidden="true"><span></span><span></span><span class="on"></span><span></span></div>
+        <span class="eyebrow">Test</span>
+        <h3>Test each fix against a sham</h3>
+        <p class="lede">A fix counts only if removing it beats both the live index and a matched sham of equally exposed content. Removing any content changes answers; the sham shows whether this content mattered.</p>
+      </div>
+      <div class="view__frame"><figure class="frame mock" style="margin:0"><div class="frame__body"><div class="frame__bar"><span>Three arms, asked together</span><span class="label muted">one seeded order</span></div><div class="arms">
+    <div class="arm"><span class="arm__name">Before</span><div class="arm__lane"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    <p class="arm__note">The live index, as your agent reads it today.</p>
+    <div class="arm"><span class="arm__name">After</span><div class="arm__lane"><span></span><span></span><span class="out"></span><span></span><span></span><span></span><span class="out"></span><span></span><span></span><span></span></div></div>
+    <p class="arm__note">A shadow view less the fix set.</p>
+    <div class="arm"><span class="arm__name">Sham</span><div class="arm__lane"><span></span><span class="sham"></span><span></span><span></span><span></span><span></span><span></span><span class="sham"></span><span></span><span></span></div></div>
+    <p class="arm__note">A shadow view less a matched set of equally exposed content.</p>
+  </div></div><figcaption><span class="label frame__caption">Illustrative, synthetic estate</span></figcaption></figure></div>
+    </article><article class="view">
+      <div class="view__text">
+        <span class="digit" aria-hidden="true">04</span>
+        <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span class="on"></span></div>
+        <span class="eyebrow">Report</span>
+        <h3>Say what it can and cannot show</h3>
+        <p class="lede">Two judges of different model families grade every answer. The report gives the change as an interval, and says plainly when there is no significant improvement.</p>
+      </div>
+      <div class="view__frame"><figure class="frame mock" style="margin:0"><div class="frame__body"><div class="frame__bar"><span>Report</span><span class="tag tag--good">gain measured</span></div><div class="report">
+    <span class="label muted">Verdict</span>
+    <span class="report__verdict">More answers improved than got worse</span>
+    <div><div class="interval" aria-hidden="true"><span class="interval__bar"></span><span class="interval__dot"></span></div><div class="interval__legend"><span>worse</span><span>no change</span><span>better</span></div></div>
+    <dl class="report__rows">
+      <dt>Attribution</dt><dd>After beat the sham</dd>
+      <dt>Rung</dt><dd>1: chunk ids from your agent's own trace</dd>
+      <dt>Judges</dt><dd>Two model families; disagreement under the 20% limit</dd>
+      <dt>Cross-fitting</dt><dd>Each fold's fixes chosen on the other fold</dd>
+    </dl>
+    <div class="cannot"><strong>What this report cannot show</strong><ul><li>Effects too small for this many questions to detect</li><li>Whether content outside the question set is better</li><li>Whether another agent or model would gain the same</li></ul></div>
+  </div></div><figcaption><span class="label frame__caption">Illustrative, synthetic estate</span></figcaption></figure></div>
+    </article>
+  </div>
+</section>
+
+<section class="statement band-wash center">
+  <div class="wrap">
+    <p class="outlined">Your agent answers from what it retrieves. No prompt fixes a superseded document.</p>
+    <div class="actions"><a class="btn btn--light" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</section>
+
+<section class="dark center" aria-labelledby="dark-title">
+  <div class="wrap">
+    <h2 id="dark-title">Content goes stale faster than anyone re-reads it.</h2>
+    <p class="lede">Agents read duplicates, drafts and superseded versions alike, and agents now write content faster than people review it.</p>
+  </div>
+  <div class="slides" tabindex="0" aria-label="Why measurement needs a control">
+    <article class="slide" aria-roledescription="slide" aria-label="1 of 3"><span class="label">01</span><h3>A flag is not an impact</h3><p>A rule that flags a document says nothing about whether the flag changes an answer. Assay measures the answers.</p></article><article class="slide" aria-roledescription="slide" aria-label="2 of 3"><span class="label">02</span><h3>A gain is not an attribution</h3><p>Removing any content moves answers. To credit a fix, the same run must remove matched content and do worse.</p></article><article class="slide" aria-roledescription="slide" aria-label="3 of 3"><span class="label">03</span><h3>Agents vary on their own</h3><p>The same question can retrieve different chunks twice. Assay asks each question twice to record your agent's noise floor first.</p></article>
+  </div>
+  <div class="slide-controls">
+    <button class="round" type="button" data-dir="prev" aria-label="Previous"><svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="round" type="button" data-dir="next" aria-label="Next"><svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="wrap dark__close">
+    <h3>It does not have to be guesswork.</h3>
+    <p>Measure the effect on answers, with a control.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Introducing Assay</span>
+      <h2 id="features-title">A measuring instrument for the content your agent reads.</h2>
+    </div>
+    <div class="features">
+      <div class="feature"><div class="feature__icon"><svg class="" viewBox="0 0 40 40" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="13" width="15" height="14" rx="3" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="21" y1="17" x2="27" y2="17" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="21" y1="23" x2="27" y2="23" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="27" y="11" width="8" height="18" rx="2" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="6" y1="20" x2="2" y2="20" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></div><h4>Ports, not vendors</h4><p>Adapters for pgvector, Qdrant and Azure AI Search sit behind one port. Nothing above the port names a vendor.</p></div><div class="feature"><div class="feature__icon"><svg class="" viewBox="0 0 40 40" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="6" width="20" height="26" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-dasharray="3 3"/><rect x="7" y="10" width="20" height="26" rx="2" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="11" y1="17" x2="22" y2="17" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="11" y1="23" x2="20" y2="23" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></div><h4>Shadow views, then gone</h4><p>Fixes are tried on shadow views in your own store, written with a separate credential and removed at the end of every run, failed or not.</p></div><div class="feature"><div class="feature__icon"><svg class="" viewBox="0 0 40 40" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="20" r="8" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="12" y1="20" x2="16" y2="15" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="28" cy="20" r="8" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="28" y1="20" x2="24" y2="15" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="6" y1="33" x2="34" y2="33" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></div><h4>Two judges, two families</h4><p>Each answer is graded by two in-estate models of different families. Disagreement above 20% blocks any claim.</p></div><div class="feature"><div class="feature__icon"><svg class="" viewBox="0 0 40 40" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><line x1="4" y1="30" x2="36" y2="30" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="14" y1="7" x2="14" y2="33" stroke="#0F1B33" stroke-width="1.4" stroke-dasharray="2 3"/><line x1="18" y1="18" x2="33" y2="18" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="18" y1="13" x2="18" y2="23" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="33" y1="13" x2="33" y2="23" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="18" r="3.5" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></div><h4>Exact statistics</h4><p>Gains are read with an exact cluster sign-flip test over source documents, with a 95% interval.</p></div><div class="feature"><div class="feature__icon"><svg class="" viewBox="0 0 40 40" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M9 5 H25 L32 12 V35 H9 Z" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="17" y1="16" x2="15" y2="30" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="24" y1="16" x2="22" y2="30" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="13" y1="20" x2="27" y2="20" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="12" y1="26" x2="26" y2="26" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></div><h4>Ids and hashes only</h4><p>The run directory keeps ids, hashes, counts and verdicts. Never chunk text, never question text.</p></div><div class="feature"><div class="feature__icon"><svg class="" viewBox="0 0 40 40" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M4 34 H14 V26 H22 V18 H30 V8 H36" fill="none" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="4" y="30" width="10" height="4" fill="#FF8A6B"/><line x1="4" y1="34" x2="36" y2="34" stroke="#0F1B33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></div><h4>Cheapest method first</h4><p>Deterministic code first, then statistics, then small encoders. Language models only where language must be judged.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section grid-wash" style="border-block:1px solid var(--ink)">
+  <div class="wrap">
+    <div class="cta-plaque"><span class="plaque__screws" aria-hidden="true"></span>
+      <h2>There is detection.</h2>
+      <p class="outlined outlined--wash">Then there is measurement.</p>
+      <p class="struck"><s>Flagged</s>. Measured.</p>
+      <div class="actions"><a class="btn" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">The Assay method</span>
+      <h2 id="method-title">Five steps, each one checkable.</h2>
+      <p class="lede">The same configuration, questions and seeds reproduce the same report.</p>
+    </div>
+    <div class="manual">
+      <div class="manual__step"><span class="label">Step 1</span><h4>Fence the index</h4><p>A digest of every chunk is taken at the start and the end. If the index moved, the run fails rather than report.</p></div><div class="manual__step"><span class="label">Step 2</span><h4>Split the questions</h4><p>Questions fall into two folds. Each fold's fixes are chosen on the other, so no question helps pick its own fix.</p></div><div class="manual__step"><span class="label">Step 3</span><h4>Screen document pairs</h4><p>Each ranked pair is tested on a shadow view against a matched sham, and kept only if it beats both.</p></div><div class="manual__step"><span class="label">Step 4</span><h4>Measure three arms together</h4><p>Before, after and sham are asked in one seeded, interleaved order, so drift in the agent hits every arm alike.</p></div><div class="manual__step"><span class="label">Step 5</span><h4>Report, then clean up</h4><p>The report gives the gain, the attribution and every check it rests on. Every shadow view is removed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="note-band band-wash">
+  <div class="wrap note-band__grid">
+    <div>
+      <span class="eyebrow muted">What stays with you</span>
+      <h2>Your content stays in your estate.</h2>
+    </div>
+    <p class="muted">Judge and model calls go only to addresses inside your estate. An agent endpoint outside it must be on an https allow-list you set, and every such host is recorded in the run. Assay keeps ids, hashes, edges and counts.</p>
+  </div>
+</section>
+
+<section class="section" id="limits" aria-labelledby="limits-title">
+  <div class="wrap limits">
+    <div>
+      <span class="eyebrow">Stated first</span>
+      <h2 id="limits-title">What Assay will not do.</h2>
+      <p class="lede">A measurement is only useful if its limits are on the same page.</p>
+    </div>
+    <ol>
+      <li><div><strong>It will not change your agent.</strong><span>Your retriever settings, prompt and model are held fixed and checked for change during a run. Only the content is varied.</span></div></li>
+      <li><div><strong>It will not change your content without a person.</strong><span>On your own agent, fixes are tried on shadow views. On Microsoft 365, data owners approve each change and your administrator applies it.</span></div></li>
+      <li><div><strong>It will not claim a gain it did not measure.</strong><span>A report can say there was no significant improvement, or that the control was not steady and no result is claimed.</span></div></li>
+      <li><div><strong>It does not measure Microsoft 365 Copilot's own answers.</strong><span>On the Microsoft 365 route, Assay measures its own reference agent over your documents. Why is on the route's page.</span></div></li>
+      <li><div><strong>It has no customer results yet.</strong><span>Every result so far is from a synthetic estate with a planted effect. Your first run is the first on real content.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title" style="border-top:1px solid var(--ink)">
+  <div class="wrap faq">
+    <div>
+      <span class="eyebrow">Questions</span>
+      <h2 id="faq-title">Asked before every first run.</h2>
+    </div>
+    <div>
+      <details><summary>What do we need to bring?</summary><p>One agent and its questions. For each question, the key facts a correct answer must contain. Writing key facts is not labelling: nobody on your side grades answers. On your own agent you also bring read access to the index, a write credential limited to names Assay owns, and two judge models of different families inside your estate.</p></details><details><summary>Does any content leave our estate?</summary><p>Chunk text is read through a port at run time and not stored, and the run directory holds ids, hashes and counts. Judge and model calls are refused for any address outside your estate. An install can send a counts-only usage report, and only in the licensing mode you choose.</p></details><details><summary>Does Assay measure Microsoft 365 Copilot's answers?</summary><p>No. Copilot does not show which passages it used, and automated measurement through Microsoft's Copilot APIs is not permitted without a written agreement. On the Microsoft 365 route Assay measures its own ordinary retrieve-and-answer agent over your documents, and reports whether the documents it flagged were among those your Copilot users were shown.</p></details><details><summary>What if fixing the content makes no difference?</summary><p>The report says so. A gain is claimed only when more answers improved than got worse at the stated significance, and when the fix beat the sham. On the Microsoft 365 route there is a stop or go point after the first measurement.</p></details><details><summary>How many questions do we need?</summary><p>It depends on the size of the effect. As a guide, detecting a 10-point change takes about 190 scored questions, and a smaller change may not be detected. Start with a smaller set to see the report and the judging spend, then scale.</p></details><details><summary>Who runs it?</summary><p>On your own agent, your engineer runs one container image beside your store and agent. On Microsoft 365, your administrator installs Assay in your cloud account and we join only on a screen share you start.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section final grid-canvas center">
+  <div class="wrap">
+    <h2>Bring one agent and its questions.</h2>
+    <p class="lede">We will tell you what Assay can measure on it, and what it cannot.</p>
+    <div class="actions"><a class="btn" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</section>
+</main>
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="wordmark" href="/assay-site/" aria-label="Assay, from Deliverance, home"><svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <line x1="1.5" y1="20.5" x2="24.5" y2="20.5" stroke="#0F1B33" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="3" y="9" width="7" height="11.5" rx="1" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.6"/>
+    <rect x="12.5" y="3" width="7" height="17.5" rx="1" fill="#FF8A6B" stroke="#0F1B33" stroke-width="1.6"/>
+    <line x1="23" y1="5" x2="23" y2="20.5" stroke="#0F1B33" stroke-width="1.2"/></svg><span class="wordmark__name">Assay</span><span class="wordmark__from">from Deliverance</span></a>
+        <p class="footer__line">Find the content behind your AI's wrong answers.</p>
+        <a class="btn" href="#contact">Talk to us <svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="contact-placeholder">[contact address, set by Alex]</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/assay-site/#how">How it works</a></li>
+            <li><a href="/assay-site/#method">The method</a></li>
+            <li><a href="/assay-site/#limits">What it will not do</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Routes</h4>
+          <ul>
+            <li><a href="/assay-site/own-agent/">Your own agent</a></li>
+            <li><a href="/assay-site/microsoft-365/">Microsoft 365</a></li>
+            <li><a href="/assay-site/security/">Security</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Material</h4>
+          <ul>
+            <li><a href="/assay-site/collateral/one-pager/">One-pager</a></li>
+            <li><a href="/assay-site/#faq">Questions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>Assay, from Deliverance. Every result shown on this site is from a synthetic estate.</span>
+      <span>Microsoft, Microsoft 365, SharePoint and Copilot are trade marks of the Microsoft group of companies. Assay is not affiliated with or endorsed by Microsoft.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assay-site/assets/site.js" defer></script>
+</body>
+</html>
